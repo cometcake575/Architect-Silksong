@@ -1665,7 +1665,7 @@ public static class ConfigGroup
                 (o, value) =>
                 {
                     if (value.GetValue()) return;
-                    o.RemoveComponent<DamageHero>();
+                    o.RemoveComponentsInChildren<DamageHero>();
                 })
                 .WithDefaultValue(true))
     ]);

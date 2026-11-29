@@ -232,14 +232,19 @@ public class Prefab : PreviewableBehaviour
                 var pos = placement.GetPos() + transform.position - new Vector3(100, 100);
                 
                 var offset = (pos - transform.position) * scale;
-                if (flip) offset.x = -offset.x;
+                var objRot = rot;
+                if (flip)
+                {
+                    offset.x = -offset.x;
+                    objRot += 360 - placement.GetRotation() * 2;
+                }
                 pos = offset + transform.position;
                 
                 pos = pos.RotatePointAroundPivot(transform.position, rot);
                 var obj = placement.SpawnObject(
                     pos,
                     name,
-                    rot,
+                    objRot,
                     scale,
                     flip
                 );

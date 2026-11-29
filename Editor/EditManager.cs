@@ -644,6 +644,7 @@ public static class EditManager
             if (lockArea) lockArea.OnInsideStateChanged(true);
 
             ArchitectPlugin.Instance.StartCoroutine(SendEnteredSceneEvent());
+            GameCameras.instance.sceneParticles.OnPositionedAtHero();
         }
 
         if (HoveredObject != null)

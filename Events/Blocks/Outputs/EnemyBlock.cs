@@ -8,7 +8,7 @@ public class EnemyBlock : ScriptBlock
 {
     protected override IEnumerable<string> Inputs => ["Damage", "Heal", "CappedHeal", "Set"];
     protected override IEnumerable<(string, string)> InputVars => [("Target", "Enemy"), ("Multiplier", "Number")];
-    protected override IEnumerable<(string, string)> OutputVars => [("Path", "Text")];
+    protected override IEnumerable<(string, string)> OutputVars => [("Path", "Text"), ("LastHit", "Number")];
     
     protected override string Name => "Enemy Control";
 
@@ -24,7 +24,8 @@ public class EnemyBlock : ScriptBlock
     public override object GetValue(string id)
     {
         var target = GetVariable<HealthManager>("Target");
-        return target ? target.transform.GetPath() : "";
+        if (id == "Path") return target ? target.transform.GetPath() : "";
+        return target ? target.lastHitInstance.DamageDealt : 0;
     }
 
     protected override void Trigger(string trigger)

@@ -316,10 +316,10 @@ public static class VanillaObjects
 
         AddEnemy("Crustcrawler A", "coral_goomba_m",
             ("Memory_Coral_Tower", "Enemy Activator Groups/Enemy Activator Low/Enemy Folder/Coral Goomba M (2)"),
-            preloadAction: EnemyFixers.RemoveConstrainPosition);
+            preloadAction: EnemyFixers.RemoveConstrainPosition).WithRotationGroup(RotationGroup.Four);
         AddEnemy("Crustcrawler B", "coral_goomba_l",
             ("Memory_Coral_Tower", "Enemy Activator Groups/Enemy Activator Low/Enemy Folder/Coral Goomba L"),
-            preloadAction: EnemyFixers.RemoveConstrainPosition);
+            preloadAction: EnemyFixers.RemoveConstrainPosition).WithRotationGroup(RotationGroup.Four);
         AddEnemy("Crustcrag", "coral_goomba_xl",
             ("Arborium_06", "Coral Goomba Large (1)"), postSpawnAction: o =>
             {
@@ -2084,7 +2084,7 @@ public static class VanillaObjects
             ("Shadow_02", "Swamp Bounce Pod")));
         Categories.Platforming.Add(new PreloadObject("Crumbling Moss", "moss_crumble_plat",
                 ("Shadow_02", "moss_crumble_plat"))
-            .WithConfigGroup(ConfigGroup.CrumblePlat));
+            .WithConfigGroup(ConfigGroup.CrumblePlat)).SpritePreview = true;
 
         Categories.Misc.Add(new PreloadObject("Maggot Sack", "maggot_sack",
             ("Shadow_18", "maggot_sack_break (1)"),

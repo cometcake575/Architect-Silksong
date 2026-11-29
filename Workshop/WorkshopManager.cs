@@ -186,7 +186,6 @@ public static class WorkshopManager
                     var stateName = string.Empty;
                     if (eventTarget) stateName = eventTarget.ActiveStateName;
                     orig(self, isAutoThrow);
-                    if (eventTarget && stateName == eventTarget.ActiveStateName) return;
 
                     if (CustomTool.List.Contains(self.willThrowTool.name))
                     {
@@ -201,7 +200,7 @@ public static class WorkshopManager
                                 break;
                             }
                         }
-                    }
+                    } else if (eventTarget && stateName == eventTarget.ActiveStateName) return;
 
                     ToolBlock.DoBroadcast(self.willThrowTool.name);
                     return;
