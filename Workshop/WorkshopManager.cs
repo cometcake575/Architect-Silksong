@@ -170,18 +170,12 @@ public static class WorkshopManager
             {
                 if (self.willThrowTool && (isAutoThrow || Time.timeAsDouble >= self.canThrowTime))
                 {
-                    PlayMakerFSM eventTarget = null;
-                    switch (self.willThrowTool.type)
+                    var eventTarget = self.willThrowTool.type switch
                     {
-                        case ToolItemType.Skill:
-                            eventTarget = self.skillEventTarget;
-                            break;
-                        case ToolItemType.Red:
-                        {
-                            eventTarget = self.toolEventTarget;
-                            break;
-                        }
-                    }
+                        ToolItemType.Skill => self.skillEventTarget,
+                        ToolItemType.Red => self.toolEventTarget,
+                        _ => null
+                    };
 
                     var stateName = string.Empty;
                     if (eventTarget) stateName = eventTarget.ActiveStateName;

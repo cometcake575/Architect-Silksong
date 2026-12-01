@@ -57,7 +57,6 @@ public class CustomPreloadObject : WorkshopItem
     {
         if (_preloadObject == null) return;
         
-        PreloadManager.UnregisterPreload(_preloadObject);
         PlaceableObject.RegisteredObjects.Remove(Id);
         Categories.Misc.Remove(_preloadObject);
 

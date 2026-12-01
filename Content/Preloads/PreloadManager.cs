@@ -26,12 +26,10 @@ public static class PreloadManager
     private static int _count;
     private static int _totalCount;
 
-    private static readonly Dictionary<string, List<(string, IPreload)>> ToPreload = [];
     private static readonly List<(IPreload, ManagedAsset<GameObject>)> Preloaded = [];
     
     public static void Init()
     {
-        RegisterPreloads();
         AssetRequestAPI.InvokeAfterBundleCreation(FinishPreloading);
     }
 
@@ -57,21 +55,6 @@ public static class PreloadManager
         _status = label.textComponent;
         _status.alignment = TextAnchor.UpperCenter;
         _status.fontSize = 32;
-    }
-    
-    private static void RegisterPreloads()
-    {
-        foreach (var (source, pair) in ToPreload)
-        {
-            foreach (var (path, preload) in pair)
-            {
-                var asset = preload.IsNotSceneBundle ?
-                    ManagedAsset<GameObject>.FromNonSceneAsset(path, source) : 
-                    ManagedAsset<GameObject>.FromSceneAsset(source, path);
-                
-                Preloaded.Add((preload, asset));
-            }
-        }
     }
 
     public static void FinishPreloading()
@@ -134,13 +117,8 @@ public static class PreloadManager
     
     public static void RegisterPreload(IPreload obj)
     {
-        if (!ToPreload.ContainsKey(obj.Scene)) ToPreload[obj.Scene] = [];
-        ToPreload[obj.Scene].Add((obj.Path, obj));
-    }
-    
-    public static void UnregisterPreload(IPreload obj)
-    {
-        if (ToPreload.TryGetValue(obj.Scene, out var value)) 
-            value.Remove((obj.Path, obj));
+        Preloaded.Add((obj, obj.IsNotSceneBundle ?
+            ManagedAsset<GameObject>.FromNonSceneAsset(obj.Path, obj.Scene)
+            : ManagedAsset<GameObject>.FromSceneAsset(obj.Scene, obj.Path)));
     }
 }
