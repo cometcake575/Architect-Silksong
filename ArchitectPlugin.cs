@@ -27,7 +27,7 @@ using UnityEngine;
 
 namespace Architect;
 
-[BepInPlugin("com.cometcake575.architect", "Architect", "3.45.2")]
+[BepInPlugin("com.cometcake575.architect", "Architect", "3.46.0")]
 [BepInDependency("org.silksong-modding.prepatcher")]
 [BepInDependency("org.silksong-modding.assethelper")]
 [BepInDependency("org.silksong-modding.modmenu")]
@@ -167,6 +167,7 @@ public class ArchitectPlugin : BaseUnityPlugin, ISaveDataMod<ArchitectData>, IGl
             EditManager.Update();
             HazardFixers.UpdateLanterns();
         }
+        if (Settings.ToggleDebug.WasPressed) DebugBlock.Toggle();
         CursorManager.Update();
         SharerManager.Update();
         AbilityObjects.Update();

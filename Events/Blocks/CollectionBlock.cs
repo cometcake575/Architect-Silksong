@@ -20,6 +20,7 @@ public abstract class CollectionBlock<T> : LinkedBlock
 
     protected abstract string ChildName { get; }
     protected virtual int MaxChildren => -1;
+    protected virtual float GapOffset => 0;
     protected virtual float AddOffset => 0;
     protected abstract bool NeedsGap { get; }
     
@@ -76,6 +77,7 @@ public abstract class CollectionBlock<T> : LinkedBlock
         Children.Parent = this;
         Children.NeedsGap = NeedsGap;
         Children.AddOffset = AddOffset;
+        Children.GapOffset = GapOffset;
     }
 
     public override void Setup(bool visual, bool newBlock = false, bool noReference = false)
@@ -173,6 +175,7 @@ public abstract class CollectionBlock<T> : LinkedBlock
     {
         public ScriptBlock Parent;
         public float AddOffset;
+        public float GapOffset;
         public List<ChildBlock> Blocks = [];
         public bool NeedsGap;
         public IEnumerable<T> Children => Blocks.Where(o => o is T).Cast<T>();
@@ -189,7 +192,7 @@ public abstract class CollectionBlock<T> : LinkedBlock
 
         public void OrderChildren()
         {
-            float y = -Height;
+            var y = -Height + GapOffset;
             var ng = NeedsGap && Blocks.Count > 0;
             if (!NeedsGap) y += 25;
             var i = 0;

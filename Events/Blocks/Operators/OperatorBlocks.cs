@@ -72,5 +72,7 @@ public static class OperatorBlocks
         Category.Data.RegisterBlock<PlayerDataIntBlock>("PlayerData (Int)", ConfigGroup.PdInt);
         Category.Data.RegisterBlock<PlayerDataFloatBlock>("PlayerData (Float)", ConfigGroup.PdFloat);
         Category.World.RegisterBlock<CustomNeedleBlock>("Custom Needle", ConfigGroup.CustomNeedle);
+        
+        Category.Data.RegisterBlock<DebugBlock>("Debug", ConfigGroup.Debug, DebugBlock.Init);
     }
 }

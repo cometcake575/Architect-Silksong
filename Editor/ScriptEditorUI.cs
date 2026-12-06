@@ -26,8 +26,8 @@ public static class ScriptEditorUI
     public static GameObject GlobalParent;
     public static GameObject LocalParent;
     
-    public static GameObject Rainbow;
-    public static GameObject Trans;
+    public static GameObject RainbowFlag;
+    public static GameObject TransFlag;
     
     private static GameObject _localBlocks;
     private static GameObject _localLines;
@@ -229,7 +229,7 @@ public static class ScriptEditorUI
         img1.transform.SetAsFirstSibling();
         img1.transform.SetRotation2D(315);
 
-        Rainbow = img1.gameObject;
+        RainbowFlag = img1.gameObject;
 
         var img2 = UIUtils.MakeImage("Trans Flag", scripts, new Vector2(-40, -40),
             new Vector2(1, 1), new Vector2(1, 1), new Vector2(2000, 100));
@@ -237,7 +237,7 @@ public static class ScriptEditorUI
         img2.transform.SetAsFirstSibling();
         img2.transform.SetRotation2D(315);
 
-        Trans = img2.gameObject;
+        TransFlag = img2.gameObject;
         return;
 
         void DoRefresh()

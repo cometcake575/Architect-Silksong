@@ -50,6 +50,9 @@ public static class ActionBlocks
         Category.Visual.RegisterBlock<ShopBlock>("Shop", ConfigGroup.Shop, ShopBlock.Init);
         Category.Visual.RegisterHiddenBlock<ShopBlock.ShopItemBlock>("Shop Item", ConfigGroup.ShopItem);
         
+        Category.Visual.RegisterBlock<SimpleShopBlock>("Simple Shop", ConfigGroup.SimpleShop, SimpleShopBlock.Init);
+        Category.Visual.RegisterHiddenBlock<SimpleShopBlock.ShopItemBlock>("Simple Shop Item", ConfigGroup.SimpleShopItem);
+        
         /*
         Category.Visual.RegisterBlock<CollectionViewBlock>("Collection View", init: CollectionViewBlock.Init);
         Category.Visual.RegisterHiddenBlock<CollectionViewBlock.CollectionItemBlock>("Collection Item", ConfigGroup.CollectionItem);

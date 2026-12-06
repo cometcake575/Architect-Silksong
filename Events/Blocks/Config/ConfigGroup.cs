@@ -30,6 +30,15 @@ public static class ConfigGroup
         )
     ];
     
+    public static readonly List<ConfigType> Debug = 
+    [
+        ConfigurationManager.RegisterConfigType(
+            new IdConfigType<DebugBlock>("Name", "debug_name", 
+                    (b, f) => b.DebugName = f.GetValue())
+                .WithDefaultValue("Sample Text")
+        )
+    ];
+    
     public static readonly List<ConfigType> ConstantNum = GroupUtils.Merge(Constants,
     [
         ConfigurationManager.RegisterConfigType(
@@ -338,6 +347,24 @@ public static class ConfigGroup
         )
     ];
     
+    public static readonly List<ConfigType> SimpleShop =
+    [
+        ConfigurationManager.RegisterConfigType(
+            new StringConfigType<SimpleShopBlock>("Name", "simple_shop_name", 
+                (b, f) => b.ShopName = f.GetValue())
+        ),
+        ConfigurationManager.RegisterConfigType(
+            new BoolConfigType<SimpleShopBlock>("Close on Buy", "simple_shop_close_on_purchase", 
+                (b, f) => b.CloseOnPurchase = f.GetValue())
+                .WithDefaultValue(false)
+        ),
+        ConfigurationManager.RegisterConfigType(
+            new BoolConfigType<SimpleShopBlock>("Take Control", "simple_shop_take_control", 
+                (b, f) => b.TakeControl = f.GetValue())
+                .WithDefaultValue(true)
+        )
+    ];
+    
     public static readonly List<ConfigType> ShopItem =
     [
         ConfigurationManager.RegisterConfigType(
@@ -373,6 +400,24 @@ public static class ConfigGroup
         ConfigurationManager.RegisterConfigType(
             new IntConfigType<ShopBlock.ShopItemBlock>("Req. Amount", "shop_item_requirement_cost", 
                 (b, f) => b.ReqItemAmount = f.GetValue()).WithDefaultValue(1)
+        )
+    ];
+    
+    public static readonly List<ConfigType> SimpleShopItem =
+    [
+        ConfigurationManager.RegisterConfigType(
+            new StringConfigType<SimpleShopBlock.ShopItemBlock>("Item ID", "simple_shop_item_id", 
+                (b, f) => b.ItemId = f.GetValue())
+                .WithDefaultValue("Rosary_Set_Small")
+        ),
+        ConfigurationManager.RegisterConfigType(
+            new StringConfigType<SimpleShopBlock.ShopItemBlock>("Item Name", "simple_shop_item_name", 
+                (b, f) => b.ItemName = f.GetValue())
+        ),
+        ConfigurationManager.RegisterConfigType(
+            new IntConfigType<SimpleShopBlock.ShopItemBlock>("Cost", "simple_shop_item_cost", 
+                (b, f) => b.Cost = f.GetValue())
+                .WithDefaultValue(80)
         )
     ];
     

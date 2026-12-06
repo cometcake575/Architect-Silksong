@@ -30,6 +30,7 @@ public static class Settings
     public static Keybind StartScripted;
     public static Keybind LoadHotbar;
     public static Keybind SaveHotbar;
+    public static Keybind ToggleDebug;
     
     public static Keybind Blank;
     public static Keybind Cursor;
@@ -234,6 +235,13 @@ public static class Settings
             "LoadHotbar",
             KeyCode.LeftAlt,
             "Loads a saved hotbar when held with a number."
+        ));
+        
+        ToggleDebug = new Keybind(config.Bind(
+            "Keybinds",
+            "ToggleDebug",
+            KeyCode.F6,
+            "Toggles whether Debug Block info shows on the screen."
         ));
         
         Blank = new Keybind(config.Bind(
