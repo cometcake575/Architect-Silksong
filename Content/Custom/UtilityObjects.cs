@@ -40,6 +40,7 @@ public static class UtilityObjects
         Categories.Utility.Add(CreateObjectShaker());
         Categories.Utility.Add(CreateObjectSpawner());
         Categories.Utility.Add(CreateObjectColourer());
+        Categories.Utility.Add(CreateHueShifter());
         // Categories.Utility.Add(CreateObjectColourerHsv());
         Categories.Utility.Add(CreateTriggerZone());
         Categories.Utility.Add(CreateHitResponder());
@@ -768,6 +769,26 @@ public static class UtilityObjects
             .WithConfigGroup(ConfigGroup.Colourer)
             .WithInputGroup(InputGroup.Colourer)
             .WithReceiverGroup(ReceiverGroup.Colourer);
+    }
+
+    private static PlaceableObject CreateHueShifter()
+    {
+        ObjectColourerHsv.Init();
+        
+        var colourer = new GameObject("Object Colourer");
+        colourer.SetActive(false);
+        Object.DontDestroyOnLoad(colourer);
+
+        colourer.AddComponent<HueShifter>();
+
+        return new CustomObject("Hue Shifter", "hue_shifter",
+                colourer,
+                sprite: ResourceUtils.LoadSpriteResource("object_colourer_hsv", FilterMode.Point),
+                description: "Changes the hue of an object.\n" +
+                             "Generally only works on enemies.")
+            .WithConfigGroup(ConfigGroup.HueShifter)
+            .WithInputGroup(InputGroup.HueShifter)
+            .WithReceiverGroup(ReceiverGroup.HueShifter);
     }
 
     private static PlaceableObject CreateObjectColourerHsv()

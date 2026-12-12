@@ -1095,6 +1095,20 @@ public static class ReceiverGroup
         }))
     ]);
     
+    public static readonly List<EventReceiverType> HueShifter = GroupUtils.Merge(Generic, [
+        EventManager.RegisterReceiverType(new EventReceiverType("do_colour_hue", "Colour", (o, b) =>
+        {
+            o.GetComponent<HueShifter>().Apply(Mathf.Max(0, b?.GetVariable<float>("Fade Time") ?? 0));
+        })),
+        EventManager.RegisterReceiverType(new EventReceiverType("do_colour_dynamic_hue", "DynamicColour", (o, b) =>
+        {
+            o.GetComponent<HueShifter>().Apply(
+                Mathf.Max(0, b.GetVariable<float>("Fade Time")),
+                b.GetVariable<float>("Hue", 1)
+            );
+        }))
+    ]);
+    
     public static readonly List<EventReceiverType> ColourerHsv = GroupUtils.Merge(Generic, [
         EventManager.RegisterReceiverType(new EventReceiverType("do_colour_hsv", "Colour", (o, b) =>
         {

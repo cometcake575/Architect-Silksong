@@ -55,6 +55,11 @@ public static class InputGroup
         ("Fade Time", "Number")
     ];
     
+    public static readonly List<(string, string)> HueShifter = [
+        ("Hue", "Number"), 
+        ("Fade Time", "Number")
+    ];
+    
     public static readonly List<(string, string)> ColourerHsv = [
         ("H", "Number"), 
         ("S", "Number"),

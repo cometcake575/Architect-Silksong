@@ -1938,6 +1938,29 @@ public static class ConfigGroup
             }).WithDefaultValue(true))
     ]);
     
+    public static readonly List<ConfigType> HueShifter = GroupUtils.Merge(Generic, [
+        ConfigurationManager.RegisterConfigType(
+            new IdConfigType("Object ID", "huecolourer_target", (o, value) =>
+            {
+                o.GetComponent<HueShifter>().targetId = value.GetValue();
+            })),
+        ConfigurationManager.RegisterConfigType(
+            new BoolConfigType("Start Applied", "huecolourer_active", (o, value) =>
+            {
+                o.GetComponent<HueShifter>().startApplied = value.GetValue();
+            }).WithDefaultValue(true)),
+        ConfigurationManager.RegisterConfigType(
+            new FloatConfigType("Hue Shift", "huecolourer_shift", (o, value) =>
+            {
+                o.GetComponent<HueShifter>().setHue = value.GetValue();
+            }).WithDefaultValue(0)),
+        ConfigurationManager.RegisterConfigType(
+            new BoolConfigType("Recursive", "huecolourer_recursive", (o, value) =>
+            {
+                o.GetComponent<HueShifter>().recursive = value.GetValue();
+            }).WithDefaultValue(true))
+    ]);
+    
     public static readonly List<ConfigType> ColourerHsv = GroupUtils.Merge(Generic, [
         ConfigurationManager.RegisterConfigType(
             new IdConfigType("Object ID", "hsvcolourer_target", (o, value) =>
