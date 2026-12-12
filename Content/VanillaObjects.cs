@@ -106,6 +106,13 @@ public static class VanillaObjects
             ("Bay_Fort_02", "Fort States/Post Invasion/Bay Pirate Crab"),
             preloadAction: MiscFixers.FixRotation);
 
+        AddEnemy("Greensquib", "greensquib", ("Bay_Cave_06", "Bay Prawn Kelp (1)"));
+        AddEnemy("Laola", "laola", ("Bay_Cave_06", "Bay Jelly Tiny (8)"));
+        AddEnemy("Laomuu", "laomuu", ("Bay_Cave_06", "Bay Jelly Giant (4)"));
+
+        Categories.Platforming.Add(new PreloadObject("Bubble Lily", "bubble_plant",
+            ("Bay_Cave_06", "bay_bubble_plant (1)")));
+
         Categories.Attacks.Add(new PreloadObject("Groll Glob", "groll_glob",
             ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/Bay Gull Glob.prefab"),
             notSceneBundle: true));
@@ -175,6 +182,15 @@ public static class VanillaObjects
         AddSolid("Gamorga Platform 1", "gamorga_plat_1", ("Bay_Island", "plat_float_05 (1)"));
         AddSolid("Gamorga Platform 2", "gamorga_plat_2", ("Bay_Island", "plat_float_08"));
         AddSolid("Gamorga Platform 3", "plat_float_06", ("Abandoned_town", "plat_float_06"));
+        
+        AddSolid("Depths Platform 1", "depths_plat_1", 
+            ("Bay_Cave_06", "float plats/barnacle_ship__0030_barnacle_roof (116)"),
+            preloadAction: o => o.transform.SetPositionZ(0));
+        AddSolid("Depths Platform 2", "depths_plat_2", 
+            ("Bay_Cave_06", "float plats/barnacle_ship__0030_barnacle_roof (115)"));
+        AddSolid("Depths Platform 3", "depths_plat_3", 
+            ("Bay_Cave_06", "float plats/barnacle_ship__0030_barnacle_roof (124)"),
+            preloadAction: o => o.transform.SetPositionZ(0));
     }
 
     private static void AddSpikeObjects()
@@ -3094,7 +3110,7 @@ public static class VanillaObjects
         Categories.Misc.Add(new PreloadObject("Hornet Cocoon", "hornet_cocoon",
             ("herodynamic_assets_all", "Assets/Prefabs/Heroes/Hornet Cocoon Corpse.prefab"),
             preloadAction: o => 
-                o.transform.GetChild(1).GetChild(0).gameObject.AddComponent<PlaceableObject.SpriteSource>(),
+                o.transform.GetChild(0).GetChild(1).GetChild(0).gameObject.AddComponent<PlaceableObject.SpriteSource>(),
             postSpawnAction: o =>
             {
                 o.GetComponent<HitResponse>().OnHit.AddListener(() => o.BroadcastEvent("OnHit"));

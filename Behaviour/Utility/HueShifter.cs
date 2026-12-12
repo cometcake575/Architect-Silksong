@@ -31,7 +31,7 @@ public class HueShifter : PreviewableBehaviour
 
         if (recursive)
         {
-            foreach (var sprite in target.GetComponentsInChildren<tk2dSprite>(true))
+            foreach (var sprite in target.GetComponentsInChildren<tk2dSprite>())
             {
                 StartCoroutine(DoApply(sprite, fadeTime, hue));
             }
@@ -46,6 +46,7 @@ public class HueShifter : PreviewableBehaviour
 
     private static IEnumerator DoApply(tk2dSprite sprite, float fadeTime, float hue)
     {
+        if (!sprite.renderer) yield break;
         sprite.EnableKeyword("CAN_HUESHIFT");
         
         var block = new MaterialPropertyBlock();
