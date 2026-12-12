@@ -633,6 +633,7 @@ public static class EditManager
             HeroController.instance.transform.position = _posToLoad;
             LoadPos = false;
             NoclipPos = _posToLoad;
+            ArchitectPlugin.Instance.StartCoroutine(StayAtPosToLoad());
             GameCameras.instance.cameraController.SetMode(CameraController.CameraMode.FOLLOWING);
 
             if (CoopManager.Instance.IsActive()) CoopManager.Instance.RefreshRoom();
@@ -644,7 +645,6 @@ public static class EditManager
             if (lockArea) lockArea.OnInsideStateChanged(true);
 
             ArchitectPlugin.Instance.StartCoroutine(SendEnteredSceneEvent());
-            GameCameras.instance.sceneParticles.OnPositionedAtHero();
         }
 
         if (HoveredObject != null)
@@ -658,6 +658,17 @@ public static class EditManager
         _groupSelectionBox.gameObject.SetActive(false);
 
         orig(self);
+    }
+
+    private static IEnumerator StayAtPosToLoad()
+    {
+        var t = 0f;
+        while (t < 0.5f)
+        {
+            HeroController.instance.transform.position = _posToLoad;
+            t += Time.deltaTime;
+            yield return null;
+        }
     }
 
     private static IEnumerator SendEnteredSceneEvent()

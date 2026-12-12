@@ -1330,6 +1330,12 @@ public static class ConfigGroup
                     o.transform.GetChild(0).gameObject.LocateMyFSM("Volt Travel").enabled = false;
                 }).WithDefaultValue(false).WithPriority(-1)),
         ConfigurationManager.RegisterConfigType(
+            new BoolConfigType("Salty", "water_salty",
+                (o, value) =>
+                {
+                    o.GetComponent<MiscFixers.Water>().salty = value.GetValue();
+                }).WithDefaultValue(false).WithPriority(-1)),
+        ConfigurationManager.RegisterConfigType(
             new FloatConfigType("Flow Speed", "water_flow_speed",
                 (o, value) =>
                 {
@@ -2443,6 +2449,9 @@ public static class ConfigGroup
         ConfigurationManager.RegisterConfigType(
             new IntConfigType("Large Rosary Drops", "large_money",
                 (o, value) => { o.GetComponentInChildren<HealthManager>(true).SetGeoLarge(value.GetValue()); })),
+        ConfigurationManager.RegisterConfigType(
+            new IntConfigType("Pale Rosary Drops", "pale_money",
+                (o, value) => { o.GetComponentInChildren<HealthManager>(true).SetGeoLargeSmooth(value.GetValue()); })),
         ConfigurationManager.RegisterConfigType(
             new BoolConfigType("Fling Drops", "fling_money",
                 (o, value) => { o.GetComponentInChildren<HealthManager>(true).megaFlingGeo = value.GetValue(); })),
@@ -3777,13 +3786,11 @@ public static class ConfigGroup
         
     public static readonly List<ConfigType> Interaction = GroupUtils.Merge(Stretchable, [
         ConfigurationManager.RegisterConfigType(
-            new ChoiceConfigType("Label", "interaction_label",
-                    (o, value) =>
-                    {
-                        if (!Enum.TryParse<InteractableBase.PromptLabels>(CustomInteraction.Labels[value.GetValue()],
-                                out var result)) return; 
-                        o.GetComponent<CustomInteraction>().interactLabel = result;
-                    }).WithOptions(CustomInteraction.Labels).WithDefaultValue(0)),
+            new StringConfigType("Label", "interaction_label_new",
+                (o, value) =>
+                {
+                    o.GetComponent<CustomInteraction>().label = value.GetValue();
+                }).WithDefaultValue("Inspect")),
         ConfigurationManager.RegisterConfigType(
             new BoolConfigType("Hide on Interact", "interaction_hide",
                     (o, value) =>
@@ -4435,6 +4442,15 @@ public static class ConfigGroup
     public static void Init()
     {
         // Deprecated
+        
+        ConfigurationManager.RegisterConfigType(
+            new ChoiceConfigType("Label", "interaction_label",
+                (o, value) =>
+                {
+                    if (!Enum.TryParse<InteractableBase.PromptLabels>(CustomInteraction.Labels[value.GetValue()],
+                            out var result)) return;
+                    o.GetComponent<CustomInteraction>().interactLabel = result;
+                }).WithOptions(CustomInteraction.Labels).WithDefaultValue(0));
 
         ConfigurationManager.RegisterConfigType(
             new IntConfigType("Vertical Frame Count", "png_framecount",

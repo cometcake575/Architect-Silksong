@@ -414,7 +414,7 @@ public static class SceneUtils
     }
 
     private static readonly FieldInfo SceneMapStartScale = typeof(InventoryMapManager)
-        .GetField(nameof(InventoryMapManager.SceneMapStartScale), BindingFlags.Public | BindingFlags.Static);
+        .GetField(nameof(InventoryMapManager._sceneMapStartScale), BindingFlags.NonPublic | BindingFlags.Static);
 
     public static void AdjustMapScale(InventoryWideMap wideMap)
     {

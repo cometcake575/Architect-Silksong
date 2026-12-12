@@ -265,6 +265,7 @@ public static class EditorUI
 
                 var (fav, favLabel) = UIUtils.MakeTextButton("Favourite " + index, NOTHING, _mapUI,
                     new Vector3(-45 - j * 40, 25 + i * 40), anchor, anchor, false);
+                favLabel.textComponent.raycastTarget = true;
 
                 btn.onClick.AddListener(() => SetItem(index));
                 fav.onClick.AddListener(() => ToggleFavourite(index, favLabel));

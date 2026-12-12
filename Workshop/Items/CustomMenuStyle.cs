@@ -37,14 +37,24 @@ public class CustomMenuStyle : WorkshopItem
     public string RequiredBool = string.Empty;
 
     public static GameObject Title;
+    private static bool _gotTitle;
     public override string LoadScene => $"{Id}_Title";
     
     public static void Init()
     {
-        PreloadManager.RegisterPreload(new BasicPreload("Menu_Title", "LogoTitle",
-            o =>
+        typeof(LogoLanguage).Hook(nameof(LogoLanguage.OnEnable),
+            (Action<LogoLanguage> orig, LogoLanguage self) =>
             {
-                Title = Object.Instantiate(o);
+                if (_gotTitle)
+                {
+                    orig(self);
+                    return;
+                }
+
+                _gotTitle = true;
+                orig(self);
+                
+                Title = Object.Instantiate(self.gameObject);
                 Title.name = "Title Reference";
                 Title.SetActive(false);
                 Object.DontDestroyOnLoad(Title);
@@ -58,7 +68,7 @@ public class CustomMenuStyle : WorkshopItem
                     }
                 };
                 camLock.AddComponent<CameraBorder>().type = 4;
-            }));
+            });
         
         typeof(MenuStyles).Hook(nameof(MenuStyles.Awake),
             (Action<MenuStyles> orig, MenuStyles self) =>

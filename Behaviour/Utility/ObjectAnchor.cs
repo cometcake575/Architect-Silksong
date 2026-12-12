@@ -387,15 +387,16 @@ public class ObjectAnchor : PreviewableBehaviour
     public static void Init()
     {
         typeof(HeroController).Hook(nameof(HeroController.TakeDamage),
-            (Action<HeroController, GameObject, CollisionSide, int, HazardType, DamagePropertyFlags> orig, 
+            (Action<HeroController, GameObject, CollisionSide, int, HazardType, DamagePropertyFlags, bool> orig, 
                 HeroController self, 
                 GameObject go, 
                 CollisionSide damageSide, 
                 int damageAmount, 
                 HazardType hazardType, 
-                DamagePropertyFlags damagePropertyFlags) =>
+                DamagePropertyFlags damagePropertyFlags,
+                bool playWoundAudio) =>
             {
-                orig(self, go, damageSide, damageAmount, hazardType, damagePropertyFlags);
+                orig(self, go, damageSide, damageAmount, hazardType, damagePropertyFlags, playWoundAudio);
                 if (hazardType != HazardType.ENEMY && 
                     hazardType != HazardType.NON_HAZARD && 
                     hazardType != HazardType.EXPLOSION) LeavePlayer(HeroController.instance.gameObject);

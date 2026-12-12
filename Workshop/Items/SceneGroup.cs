@@ -310,7 +310,16 @@ public class SceneGroup : SpriteItem
                     icon.gameObject.SetActive(true);
                 }
             });
+        
+        typeof(SaveSlotBackgrounds).Hook(nameof(SaveSlotBackgrounds.Awake),
+            (Action<SaveSlotBackgrounds> orig, SaveSlotBackgrounds self) =>
+            {
+                orig(self);
+                _ssb = self;
+            });
     }
+
+    private static SaveSlotBackgrounds _ssb;
 
     public bool HasMap()
     {
@@ -390,7 +399,8 @@ public class SceneGroup : SpriteItem
         {
             BackgroundImage = ArchitectPlugin.BlankSprite,
             NameOverride = (LocalStr)GroupName,
-            Act3OverlayOptOut = DisableAct3Bg
+            Act3BackgroundImage = DisableAct3Bg ? ArchitectPlugin.BlankSprite : 
+                _ssb.areaBackgrounds[(int)GlobalEnums.MapZone.MOSSTOWN].Act3BackgroundImage
         };
         
         SceneUtils.SceneGroups.Add(Id, this);

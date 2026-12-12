@@ -106,6 +106,7 @@ public static class PreviewUtils
                         || sr.name.Contains("glow", StringComparison.InvariantCultureIgnoreCase)
                         || sr.name.Contains("fader", StringComparison.InvariantCultureIgnoreCase)
                         || sr.name.Contains("light", StringComparison.InvariantCultureIgnoreCase)
+                        || sr.name.Contains("mask", StringComparison.InvariantCultureIgnoreCase)
                         || sr.name.Contains("cutout", StringComparison.InvariantCultureIgnoreCase))) continue;
                     Renderers.Add(new PreviewSpriteRenderer(sr));
                 }

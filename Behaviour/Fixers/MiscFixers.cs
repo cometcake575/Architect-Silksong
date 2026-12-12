@@ -243,11 +243,21 @@ public static class MiscFixers
                 return water ? water.abyss : orig(self);
             });
         
-        if (typeof(ToolItemManager)
-                .GetField("_activeState", BindingFlags.NonPublic | BindingFlags.Instance) != null)
-        {
-            typeof(GameManager).Hook("EnterHero", OnSceneLoad);
-        }
+        typeof(GameManager).Hook("EnterHero", OnSceneLoad);
+
+        _ = new Hook(typeof(SaltWater).GetProperty(nameof(SaltWater.IsActive))!.GetGetMethod(),
+            (Func<SaltWater, bool> orig, SaltWater self) =>
+            {
+                var water = self.GetComponent<Water>();
+                return water ? water.salty : orig(self);
+            });
+
+        _ = new Hook(typeof(SurfaceWaterRegion).GetProperty(nameof(SurfaceWaterRegion.HeroSurfaceY))!.GetGetMethod(),
+            (Func<SurfaceWaterRegion, float> orig, SurfaceWaterRegion self) =>
+            {
+                var water = self.GetComponent<Water>();
+                return water ? water.heroSurfaceY : orig(self);
+            });
     }
 
     private static void OnSceneLoad(Action<GameManager> orig, GameManager self)
@@ -1679,6 +1689,9 @@ public static class MiscFixers
 
         public bool maggot;
         public bool abyss;
+        public bool salty;
+
+        public float heroSurfaceY;
         
         private void Start()
         {
@@ -1696,7 +1709,7 @@ public static class MiscFixers
             if (!_col) return;
             var sizeY = transform.GetScaleY() * _col.size.y;
             var offset = sizeY / 2 + 0.6f * Mathf.Min(transform.GetScaleY() * _col.size.y, 1);
-            _swr.heroSurfaceY = transform.GetPositionY() + offset;
+            heroSurfaceY = transform.GetPositionY() + offset;
             _mr.heroMaggotsYPos = HeroController.instance.transform.GetPositionY() - transform.GetPositionY() - 1;
             var sm = _mr.spawnedHeroMaggots;
             if (sm)

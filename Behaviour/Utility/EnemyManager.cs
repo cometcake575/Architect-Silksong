@@ -254,8 +254,8 @@ public class EnemyManager : MonoBehaviour
                 prefabObj.SetActive(false);
                 var prefab = prefabObj.AddComponent<Prefab>();
                 prefab.id = overrideCorpse;
-                
-                ede.instantiatedCorpses = [prefabObj];
+
+                ede.CorpsePrefab = prefabObj;
                 return;
             }
         }

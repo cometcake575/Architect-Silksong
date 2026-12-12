@@ -67,15 +67,9 @@ public class CustomGameMode : SpriteItem
                 }
             });
         
-        typeof(StartGameEventTrigger).Hook(nameof(StartGameEventTrigger.OnSubmit),
-            (Action<StartGameEventTrigger, BaseEventData> orig, StartGameEventTrigger self, BaseEventData eventData) =>
+        typeof(StartGameEventTrigger).Hook(nameof(StartGameEventTrigger.StartNewGame),
+            (Action<StartGameEventTrigger> orig, StartGameEventTrigger self) =>
             {
-                if (self.hasTriggered)
-                {
-                    orig(self, eventData);
-                    return;
-                }
-
                 if (self is CustomStartGameEventTrigger cSelf)
                 {
                     _willSetBool = cSelf.setBool;
@@ -96,13 +90,14 @@ public class CustomGameMode : SpriteItem
                 }
                 else _willSetBool = string.Empty;
                 
-                orig(self, eventData);
+                orig(self);
             });
         
         typeof(GameManager).Hook(nameof(GameManager.StartNewGame),
             (Action<GameManager, bool, bool> orig, GameManager self, bool permadeathMode, bool bossRushMode) =>
             {
                 orig(self, permadeathMode, bossRushMode);
+                
                 if (_willLoadSaveData)
                 {
                     _willLoadSaveData = false;

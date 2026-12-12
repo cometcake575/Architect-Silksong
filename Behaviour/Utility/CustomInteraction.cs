@@ -1,5 +1,6 @@
 using System;
 using Architect.Utils;
+using BepInEx;
 using UnityEngine;
 
 namespace Architect.Behaviour.Utility;
@@ -38,6 +39,13 @@ public class CustomInteraction : InteractableBase
     public float xOffset;
     public float yOffset;
     public bool hideOnInteract;
+    public string label = string.Empty;
+
+    public void Start()
+    {
+        if (label.IsNullOrWhiteSpace()) return;
+        
+    }
 
     public static void Init() => typeof(InteractManager).Hook("AddInteractible", UseOffset);
 

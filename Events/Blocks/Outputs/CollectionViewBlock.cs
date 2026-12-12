@@ -59,7 +59,7 @@ public class CollectionViewBlock : CollectionBlock<CollectionViewBlock.Collectio
     
     protected override void Trigger(string trigger)
     {
-        _cbd.OpenBoard(_cvd);
+        //_cbd.OpenBoard(_cvd);
     }
     
     public class CollectionItemBlock : ChildBlock

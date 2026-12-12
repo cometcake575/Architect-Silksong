@@ -31,6 +31,7 @@ public class Account : MenuState
         userTitle.fontSize = 22;
         userTitle.alignment = TextAnchor.UpperLeft;
         userTitle.gameObject.AddComponent<UserConfig>();
+        userTitle.raycastTarget = true;
         
         var descTitle = UIUtils.MakeLabel("Desc Title", gameObject,
             new Vector2(0, 50),
@@ -40,6 +41,7 @@ public class Account : MenuState
         descTitle.fontSize = 22;
         descTitle.alignment = TextAnchor.UpperLeft;
         descTitle.gameObject.AddComponent<DescConfig>();
+        descTitle.raycastTarget = true;
         
         _username = UIUtils.MakeLabel("Username", gameObject,
             new Vector2(20, 120),
@@ -48,6 +50,7 @@ public class Account : MenuState
         _username.fontSize = 16;
         _username.alignment = TextAnchor.UpperLeft;
         _username.gameObject.AddComponent<UserConfig>();
+        _username.raycastTarget = true;
         
         _desc = UIUtils.MakeLabel("Desc", gameObject,
             new Vector2(20, -40),
@@ -58,6 +61,7 @@ public class Account : MenuState
         _desc.alignment = TextAnchor.UpperLeft;
         _desc.horizontalOverflow = HorizontalWrapMode.Wrap;
         _desc.gameObject.AddComponent<DescConfig>();
+        _desc.raycastTarget = true;
 
         _pfp = UIUtils.MakeImage("Profile Picture", gameObject,
             new Vector2(170, 130),

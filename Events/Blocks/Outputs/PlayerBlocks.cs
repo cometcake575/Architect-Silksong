@@ -63,14 +63,14 @@ public class HpBlock : PlayerBlock
                 for (var i = 0; i < Amount; i++) GameManager.instance.AddBlueHealthQueued();
                 break;
             case "TakeBlue":
-                HeroController.instance.DoSpecialDamage(Math.Min(PlayerData.instance.healthBlue, Amount), false, "Instant", true, true, true, false);
+                HeroController.instance.DoSpecialDamage(Math.Min(PlayerData.instance.healthBlue, Amount), false, "Instant", true, true, true, HeroController.DeathTypes.Normal);
                 break;
             case "Take":
                 HeroController.instance.TakeDamage(HeroController.instance.gameObject, CollisionSide, Amount,
                     HazardType.ENEMY);
                 break;
             case "TakeInstant":
-                HeroController.instance.DoSpecialDamage(Amount, false, "Instant", true, true, true, false);
+                HeroController.instance.DoSpecialDamage(Amount, false, "Instant", true, true, true, HeroController.DeathTypes.Normal);
                 break;
             case "TakeHazard":
                 HeroController.instance.TakeHealth(Amount - 1);

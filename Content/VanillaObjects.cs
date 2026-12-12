@@ -57,6 +57,124 @@ public static class VanillaObjects
         AddMiscObjects();
         AddToolObjects();
         AddSpikeObjects();
+        AddSorrowObjects();
+    }
+
+    private static void AddSorrowObjects()
+    {
+        Categories.Platforming.Add(new PreloadObject("Net Pod S", "net_pod", 
+            ("Bay_Island_Twins", "Barnacle_Bounce_Pod_Net Variant"))
+            .WithConfigGroup(ConfigGroup.Bell));
+        Categories.Platforming.Add(new PreloadObject("Net Pod L", "net_pod_l", 
+            ("Bay_Island_Twins", "Barnacle_Bounce_Pod_Net Large Variant"))
+            .WithConfigGroup(ConfigGroup.Bell));
+
+        AddEnemy("Squib", "squib", ("Bay_Island_Twins", "Bay Prawn (5)"));
+        AddEnemy("Kuttler", "kuttler", ("Bay_Island_Twins", "Bay Squid (2)"));
+        
+        AddEnemy("Groll", "groll", ("Bay_Island_Twins", "Bay Gull Small (4)"));
+        AddEnemy("Heavy Groll", "heavy_groll", ("Bay_Island_Twins", "Bay Gull Large"));
+        
+        AddEnemy("Gust Clam (Ground)", "gust_clam_ground", ("Bay_Island_Clam", "Clam Ground"));
+        AddEnemy("Gust Clam (Air)", "gust_clam_air", ("Bay_Island_Clam", "Clam Air"));
+        AddEnemy("Clambeast", "clambeast", ("Bay_Island_Clam", "Clam Goomba (5)"));
+        
+        AddEnemy("Hook Hermit", "hook_hermit", ("Bay_Island_Test", "Bay Fisher Tall"),
+            preloadAction: o => o.GetComponent<tk2dSpriteAnimator>().defaultClipId = 17);
+        AddEnemy("Harpoon Hermit", "harpoon_hermit", ("Bay_Island_Test", "Bay Fisher Long"));
+        AddEnemy("Winged Hermit", "winged_hermit", ("Bay_Island_Test", "Bay Fisher Fly"));
+        
+        AddEnemy("Creeping Tokk", "creeping_tokk", 
+            ("Bay_Island_Basement", "blue_basement_states/regular/Enemies/Woodtock Child"));
+        AddEnemy("Stalking Tokk", "stalking_tokk", 
+            ("Bay_Island_Basement", "blue_basement_states/regular/Enemies/Woodtock Adult (1)"));
+        
+        AddEnemy("Plasmified Groll", "plasmified_groll", ("Bay_Island", "Bay Gull Small Blue Variant (1)"));
+        AddEnemy("Plasmified Kuttler", "plasmified_kuttler", 
+            ("Bay_Island", "Bay Squid BlueBlood"));
+
+        AddEnemy("Scourer Hookswain", "scourer_hookswain", 
+            ("Bay_Fort_02", "Fort States/Post Invasion/Bay Pirate Hookshot (3)"));
+        AddEnemy("Scourer Rigfly", "scourer_rigfly", 
+            ("Bay_Fort_02", "Fort States/Post Invasion/Bay Pirate Hook Fly Variant"));
+        AddEnemy("Scourer Cannoneer", "scourer_cannoneer", 
+            ("Bay_Fort_02", "Fort States/Post Invasion/Bay Pirate Cannon"));
+        AddEnemy("Scourer Breacher", "scourer_breacher",
+            ("Bay_Fort_03", "Fort States/Final/Bay Pirate Bomber"),
+            preloadAction: o => o.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic);
+        AddEnemy("Scourer Pinchclaw", "scourer_pinchclaw", 
+            ("Bay_Fort_02", "Fort States/Post Invasion/Bay Pirate Crab"),
+            preloadAction: MiscFixers.FixRotation);
+
+        Categories.Attacks.Add(new PreloadObject("Groll Glob", "groll_glob",
+            ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/Bay Gull Glob.prefab"),
+            notSceneBundle: true));
+        
+        Categories.Hazards.Add(new PreloadObject("Saltspore (Single)", "saltspore",
+            ("Bay_Island_Twins", "Saltspore_set_duo/Bay_Saltspore0000"))
+            .WithRotationGroup(RotationGroup.All));
+        Categories.Hazards.Add(new PreloadObject("Saltspore (Duo)", "saltspore_duo",
+            ("Bay_Island_Twins", "Saltspore_set_duo"))
+            .WithRotationGroup(RotationGroup.All));
+        
+        
+        var sphere = new GameObject("Gamorga Lightning");
+        sphere.SetActive(false);
+        Object.DontDestroyOnLoad(sphere);
+        PreloadManager.RegisterPreload(new BasicPreload("Bay_Island", "ground lightning blasts/blue island ground lightning",
+            o =>
+            {
+                var vr = Object.Instantiate(o, sphere.transform);
+                vr.SetActive(false);
+                var constrain = vr.AddComponent<ConstrainPosition>();
+                constrain.localSpace = true;
+                constrain.constrainX = true;
+                constrain.constrainY = true;
+                vr.transform.localPosition = Vector3.zero;
+            }));
+        Categories.Hazards.Add(new CustomObject("Lightning Blast", "gamorga_lightning", sphere,
+                sprite: ResourceUtils.LoadSpriteResource("bluering", ppu:22))
+            .WithReceiverGroup(ReceiverGroup.Burst));
+        
+        Categories.Effects.Add(new PreloadObject("Clam Lamp (Side)", "clam_lamp_side",
+            ("Bay_Island_Clam", "clam_lamp_side"))
+            .WithRotationGroup(RotationGroup.All));
+        Categories.Effects.Add(new PreloadObject("Clam Lamp (Front)", "clam_lamp_front",
+            ("Bay_Island_Clam", "clam_lamp_front"))
+            .WithRotationGroup(RotationGroup.All));
+        
+        Categories.Effects.Add(new PreloadObject("Lifeblood Butterfly", "lifeblood_butterflies_1",
+            ("Bay_Island", "health plant 01 break"))
+            .WithRotationGroup(RotationGroup.All));
+        Categories.Effects.Add(new PreloadObject("Lifeblood Butterfly Cluster", "lifeblood_butterflies_2",
+            ("Bay_Island", "health plant 02 break"))
+            .WithRotationGroup(RotationGroup.All));
+
+        AddSolid("Barnacle Platform 1", "barnacle_plat_1",
+            ("Bay_Island_Twins", "barnacle_plat_float_small"));
+        AddSolid("Barnacle Platform 2", "barnacle_plat_2",
+            ("Bay_Island_Twins", "barnacle_plat_float_mid"));
+        
+        AddSolid("Barnacle Net Platform 1", "barnacle_net_1",
+            ("Bay_01", "barncale_net_mini"), uiSprite: ResourceUtils.LoadSpriteResource("barnacle_plat_1"));
+        AddSolid("Barnacle Net Platform 2", "barnacle_net_2",
+            ("Bay_01", "barncale_net_sway_open"), uiSprite: ResourceUtils.LoadSpriteResource("barnacle_plat_2"));
+        AddSolid("Barnacle Net Platform 3", "barnacle_net_3",
+            ("Bay_01", "barncale_net_sway_sideopen Variant"),
+            preloadAction: o =>
+            {
+                o.transform.DisableChild(0, 0, 3);
+                o.transform.DisableChild(0, 0, 4);
+            }, uiSprite: ResourceUtils.LoadSpriteResource("barnacle_plat_3"));
+
+        Categories.Effects.Add(new PreloadObject("Ocean Waves Effect", "ocean_waves",
+            ("Bay_Island_Test", "Ocean Parent/Ocean Set Parent/ocean waves"),
+            description: "Horizontally infinite",
+            uiSprite: ResourceUtils.LoadSpriteResource("ocean_waves")));
+        
+        AddSolid("Gamorga Platform 1", "gamorga_plat_1", ("Bay_Island", "plat_float_05 (1)"));
+        AddSolid("Gamorga Platform 2", "gamorga_plat_2", ("Bay_Island", "plat_float_08"));
+        AddSolid("Gamorga Platform 3", "plat_float_06", ("Abandoned_town", "plat_float_06"));
     }
 
     private static void AddSpikeObjects()
@@ -1205,8 +1323,6 @@ public static class VanillaObjects
             preloadAction: MiscFixers.AddComponent<MiscFixers.MrMushroom>)
             .WithConfigGroup(ConfigGroup.MrMushroom)
             .WithBroadcasterGroup(BroadcasterGroup.Npcs));
-        
-        AddSolid("Surface Platform", "plat_float_06", ("Abandoned_town", "plat_float_06"));
         
         AddEnemy("Pharlid", "pharlid", ("Cradle_Destroyed_Challenge_02", "Blade Spider"));
         AddEnemy("Pharlid Diver", "pharlid_diver", ("Cradle_Destroyed_Challenge_02", "Blade Spider Hang"),
@@ -2409,6 +2525,9 @@ public static class VanillaObjects
             ("Belltown_basement_03", "rosary_cache_bell_ground"),
             preloadAction: o => o.transform.GetChild(1).GetChild(3).SetAsFirstSibling()));
 
+        Categories.Misc.Add(new PreloadObject("Rosary Basket", "rosary_basket",
+            ("Bay_Island_Twins", "barnacle_shell_net_break Small Rosary Variant (3)")));
+
         Categories.Misc.AddStart(new PreloadObject("Toll Bench", "toll_bench",
                 ("Under_08", "Understore Toll Bench (2)"),
                 preloadAction: MiscFixers.FixTollBench,
@@ -3268,6 +3387,10 @@ public static class VanillaObjects
         
         Categories.Platforming.Add(new PreloadObject("Wisp Bounce Pod", "wisp_bounce_pod",
             ("Wisp_02", "Wisp Bounce Pod"))
+            .WithConfigGroup(ConfigGroup.Bell));
+        
+        Categories.Platforming.Add(new PreloadObject("Barnacle Bounce Pod", "barnacle_bounce_pod",
+            ("Bay_02", "Barnacle_Bounce_Pod"))
             .WithConfigGroup(ConfigGroup.Bell));
 
         Categories.Hazards.Add(new PreloadObject("Wispfire Lantern", "wisp_flame_lantern",
@@ -4316,6 +4439,27 @@ public static class VanillaObjects
 
         Categories.Misc.Add(new PreloadObject("Marrowmaw Statue", "shard_statue_1", 
             ("Coral_36", "Shell Shard Fossil Beast"),
+            postSpawnAction: MiscFixers.FixStatue)
+            .WithRotationGroup(RotationGroup.Eight)
+            .WithConfigGroup(ConfigGroup.Statue)
+            .WithBroadcasterGroup(BroadcasterGroup.Breakable));
+
+        Categories.Misc.Add(new PreloadObject("Clam Statue S (Side)", "clam_statue_s_side", 
+            ("Bay_Island_Clam", "Shell Shard Fossil Clam Small Variant"),
+            postSpawnAction: MiscFixers.FixStatue)
+            .WithRotationGroup(RotationGroup.Eight)
+            .WithConfigGroup(ConfigGroup.Statue)
+            .WithBroadcasterGroup(BroadcasterGroup.Breakable));
+
+        Categories.Misc.Add(new PreloadObject("Clam Statue S (Front)", "clam_statue_s_front", 
+            ("Bay_Island_Clam", "Shell Shard Fossil Clam Small Front Variant"),
+            postSpawnAction: MiscFixers.FixStatue)
+            .WithRotationGroup(RotationGroup.Eight)
+            .WithConfigGroup(ConfigGroup.Statue)
+            .WithBroadcasterGroup(BroadcasterGroup.Breakable));
+        
+        Categories.Misc.Add(new PreloadObject("Clam Statue L", "clam_statue_l", 
+            ("Bay_Island_Clam", "Shell Shard Fossil Clam Large Variant"),
             postSpawnAction: MiscFixers.FixStatue)
             .WithRotationGroup(RotationGroup.Eight)
             .WithConfigGroup(ConfigGroup.Statue)

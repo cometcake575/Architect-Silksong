@@ -30,10 +30,10 @@ public static class ScriptManager
             ScriptEditorUI.LocalBtnText.color = value ? Color.yellow : Color.white;
             ScriptEditorUI.GlobalBtnText.color = value ? Color.white : Color.yellow;
 
-            if (ScriptEditorUI.RainbowFlag && ScriptEditorUI.TransFlag)
+            if (ScriptEditorUI.RainbowFlagImg && ScriptEditorUI.TransFlagImg)
             {
-                ScriptEditorUI.RainbowFlag.SetActive(value);
-                ScriptEditorUI.TransFlag.SetActive(!value);
+                ScriptEditorUI.RainbowFlagImg.SetActive(value);
+                ScriptEditorUI.TransFlagImg.SetActive(!value);
             }
 
             if (CurrentStart)
