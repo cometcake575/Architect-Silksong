@@ -254,5 +254,36 @@
   "audiocuesdynamic_assets_trobbio": [
     "Assets/Audio/MusicCues/TormentedTrobbio.asset",
     "Assets/Audio/MusicCues/Trobbio.asset"
+  ],
+  "audiocuesdynamicpatch_assets_areabay": [
+    "Assets/Audio/AtmosCues/Atcue_Boneforest Dock.asset",
+    "Assets/Audio/AtmosCues/Atcue_Cave_standard.asset",
+    "Assets/Audio/AtmosCues/Bay.asset",
+    "Assets/Audio/AtmosCues/BayFort.asset",
+    "Assets/Audio/AtmosCues/BayKelpCaves.asset",
+    "Assets/Audio/AtmosCues/BayStormIsland.asset",
+    "Assets/Audio/AtmosCues/Bay_Armada.asset",
+    "Assets/Audio/AtmosCues/Bay_Galleon.asset",
+    "Assets/Audio/AtmosCues/Bay_Mansion.asset",
+    "Assets/Audio/AtmosCues/Bay_Submersible.asset",
+    "Assets/Audio/AtmosCues/Bay_Tavern.asset",
+    "Assets/Audio/MusicCues/Bay During Assault.asset",
+    "Assets/Audio/MusicCues/Bay.asset",
+    "Assets/Audio/MusicCues/BayArmada.asset",
+    "Assets/Audio/MusicCues/BayGalleonEscape.asset",
+    "Assets/Audio/MusicCues/BayGalleonInfilitration.asset",
+    "Assets/Audio/MusicCues/BayIsland.asset",
+    "Assets/Audio/MusicCues/BayIslandFort.asset",
+    "Assets/Audio/MusicCues/BayIslandLab.asset",
+    "Assets/Audio/MusicCues/BayIslandStorm.asset",
+    "Assets/Audio/MusicCues/BayKelpCave.asset",
+    "Assets/Audio/MusicCues/BayMansion.asset",
+    "Assets/Audio/MusicCues/BayMinigame.asset",
+    "Assets/Audio/MusicCues/BayPirateFight.asset",
+    "Assets/Audio/MusicCues/BayTavern.asset",
+    "Assets/Audio/MusicCues/Boss Pirate Intro.asset",
+    "Assets/Audio/MusicCues/Boss Pirate.asset",
+    "Assets/Audio/MusicCues/Lifeblood Boss.asset",
+    "Assets/Audio/MusicCues/Tension.asset"
   ]
 }

@@ -106,6 +106,10 @@ public static class VanillaObjects
             ("Bay_Fort_02", "Fort States/Post Invasion/Bay Pirate Crab"),
             preloadAction: MiscFixers.FixRotation);
 
+        AddEnemy("Scourer Bosun", "scourerer_bosun",
+            ("Bay_Fort_08", "Battle Scene/Wave 3/Bay Pirate Hulk"),
+            preloadAction: o => o.GetComponent<tk2dSpriteAnimator>().defaultClipId = 6);
+
         AddEnemy("Greensquib", "greensquib", ("Bay_Cave_06", "Bay Prawn Kelp (1)"));
         AddEnemy("Laola", "laola", ("Bay_Cave_06", "Bay Jelly Tiny (8)"));
         AddEnemy("Laomuu", "laomuu", ("Bay_Cave_06", "Bay Jelly Giant (4)"));
@@ -123,7 +127,6 @@ public static class VanillaObjects
         Categories.Hazards.Add(new PreloadObject("Saltspore (Duo)", "saltspore_duo",
             ("Bay_Island_Twins", "Saltspore_set_duo"))
             .WithRotationGroup(RotationGroup.All));
-        
         
         var sphere = new GameObject("Gamorga Lightning");
         sphere.SetActive(false);

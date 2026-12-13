@@ -1955,6 +1955,21 @@ public static class ConfigGroup
                 o.GetComponent<HueShifter>().setHue = value.GetValue();
             }).WithDefaultValue(0)),
         ConfigurationManager.RegisterConfigType(
+            new FloatConfigType("Saturation", "huecolourer_saturation", (o, value) =>
+            {
+                o.GetComponent<HueShifter>().setSat = value.GetValue();
+            }).WithDefaultValue(1)),
+        ConfigurationManager.RegisterConfigType(
+            new FloatConfigType("Brightness", "huecolourer_brightness", (o, value) =>
+            {
+                o.GetComponent<HueShifter>().setBri = value.GetValue();
+            }).WithDefaultValue(1)),
+        ConfigurationManager.RegisterConfigType(
+            new FloatConfigType("Contrast", "huecolourer_contrast", (o, value) =>
+            {
+                o.GetComponent<HueShifter>().setCon = value.GetValue();
+            }).WithDefaultValue(1)),
+        ConfigurationManager.RegisterConfigType(
             new BoolConfigType("Recursive", "huecolourer_recursive", (o, value) =>
             {
                 o.GetComponent<HueShifter>().recursive = value.GetValue();

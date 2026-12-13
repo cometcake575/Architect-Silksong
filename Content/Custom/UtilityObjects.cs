@@ -781,7 +781,7 @@ public static class UtilityObjects
 
         colourer.AddComponent<HueShifter>();
 
-        return new CustomObject("Hue Shifter", "hue_shifter",
+        return new CustomObject("Object Colourer (HSB & Contrast)", "hue_shifter",
                 colourer,
                 sprite: ResourceUtils.LoadSpriteResource("object_colourer_hsv", FilterMode.Point),
                 description: "Changes the hue of an object.\n" +

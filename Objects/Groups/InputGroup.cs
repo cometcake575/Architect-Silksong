@@ -56,7 +56,10 @@ public static class InputGroup
     ];
     
     public static readonly List<(string, string)> HueShifter = [
-        ("Hue", "Number"), 
+        ("H", "Number"), 
+        ("S", "Number"), 
+        ("B", "Number"), 
+        ("C", "Number"), 
         ("Fade Time", "Number")
     ];
     

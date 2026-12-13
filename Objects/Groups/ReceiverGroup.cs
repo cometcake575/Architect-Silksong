@@ -1104,7 +1104,10 @@ public static class ReceiverGroup
         {
             o.GetComponent<HueShifter>().Apply(
                 Mathf.Max(0, b.GetVariable<float>("Fade Time")),
-                b.GetVariable<float>("Hue", 1)
+                b.GetVariable<float>("H", 1),
+                b.GetVariable<float>("S", 1),
+                b.GetVariable<float>("B", 1),
+                b.GetVariable<float>("C", 1)
             );
         }))
     ]);
