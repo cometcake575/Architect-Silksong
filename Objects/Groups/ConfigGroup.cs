@@ -3834,7 +3834,7 @@ public static class ConfigGroup
                 (o, value) =>
                 {
                     o.GetComponent<CustomInteraction>().label = value.GetValue();
-                }).WithDefaultValue("Inspect")),
+                }).WithDefaultValue("INSPECT")),
         ConfigurationManager.RegisterConfigType(
             new BoolConfigType("Hide on Interact", "interaction_hide",
                     (o, value) =>
