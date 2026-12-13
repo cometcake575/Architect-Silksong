@@ -1336,6 +1336,12 @@ public static class ConfigGroup
                     o.GetComponent<MiscFixers.Water>().salty = value.GetValue();
                 }).WithDefaultValue(false).WithPriority(-1)),
         ConfigurationManager.RegisterConfigType(
+            new BoolConfigType("Hazard", "water_hazard",
+                (o, value) =>
+                {
+                    o.GetComponent<SurfaceWaterRegion>().isFlowHazard = value.GetValue();
+                }).WithDefaultValue(false).WithPriority(-1)),
+        ConfigurationManager.RegisterConfigType(
             new FloatConfigType("Flow Speed", "water_flow_speed",
                 (o, value) =>
                 {

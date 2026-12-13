@@ -77,7 +77,9 @@ public static class VanillaObjects
         
         AddEnemy("Gust Clam (Ground)", "gust_clam_ground", ("Bay_Island_Clam", "Clam Ground"));
         AddEnemy("Gust Clam (Air)", "gust_clam_air", ("Bay_Island_Clam", "Clam Air"));
-        AddEnemy("Clambeast", "clambeast", ("Bay_Island_Clam", "Clam Goomba (5)"));
+        AddEnemy("Clambeast", "clambeast", ("Bay_Island_Clam", "Clam Goomba (5)"),
+            postSpawnAction: o => 
+                o.LocateMyFSM("Control").GetState("Death").AddAction(() => o.BroadcastEvent("OnDeath")));
         
         AddEnemy("Hook Hermit", "hook_hermit", ("Bay_Island_Test", "Bay Fisher Tall"),
             preloadAction: o => o.GetComponent<tk2dSpriteAnimator>().defaultClipId = 17);
@@ -85,9 +87,11 @@ public static class VanillaObjects
         AddEnemy("Winged Hermit", "winged_hermit", ("Bay_Island_Test", "Bay Fisher Fly"));
         
         AddEnemy("Creeping Tokk", "creeping_tokk", 
-            ("Bay_Island_Basement", "blue_basement_states/regular/Enemies/Woodtock Child"));
+            ("Bay_Island_Basement", "blue_basement_states/regular/Enemies/Woodtock Child"),
+            preloadAction: EnemyFixers.RemoveConstrainPosition);
         AddEnemy("Stalking Tokk", "stalking_tokk", 
-            ("Bay_Island_Basement", "blue_basement_states/regular/Enemies/Woodtock Adult (1)"));
+            ("Bay_Island_Basement", "blue_basement_states/regular/Enemies/Woodtock Adult (1)"),
+            preloadAction: EnemyFixers.RemoveConstrainPosition);
         
         AddEnemy("Plasmified Groll", "plasmified_groll", ("Bay_Island", "Bay Gull Small Blue Variant (1)"));
         AddEnemy("Plasmified Kuttler", "plasmified_kuttler", 
@@ -113,6 +117,55 @@ public static class VanillaObjects
         AddEnemy("Greensquib", "greensquib", ("Bay_Cave_06", "Bay Prawn Kelp (1)"));
         AddEnemy("Laola", "laola", ("Bay_Cave_06", "Bay Jelly Tiny (8)"));
         AddEnemy("Laomuu", "laomuu", ("Bay_Cave_06", "Bay Jelly Giant (4)"));
+
+        Categories.Platforming.Add(new PreloadObject("Cart Cannon", "cannon_cart",
+            ("Bay_Fort_11", "Pirate_Cannon_Cart Variant")));
+        
+        Categories.Platforming.Add(new PreloadObject("Mounted Cannon", "cannon_mounted",
+            ("Bay_Fort_06", "Pirate_Cannon_Mounted")));
+        
+        Categories.Platforming.Add(new PreloadObject("Pirate Ring", "pirate_ring",
+            ("Bay_Fort_06", "Bay Fort Rigging Group_Mid/Harpoon Ring Bay"),
+            postSpawnAction: MiscFixers.FixRing)
+            .WithBroadcasterGroup(BroadcasterGroup.HarpoonRings));
+        
+        Categories.Platforming.Add(new PreloadObject("Hanging Pirate Ring", "hang_pirate_ring",
+            ("Bay_Fort_10", "Harpoon Ring Bay Rope"),
+            postSpawnAction: MiscFixers.FixRing)
+            .WithBroadcasterGroup(BroadcasterGroup.HarpoonRings));
+        
+        Categories.Platforming.Add(new PreloadObject("Lure", "fort_lure",
+            ("Bay_Fort_10", "Group/Bay Fort Lure Basic")));
+        Categories.Platforming.Add(new PreloadObject("Spiked Lure", "fort_lure_spiked",
+            ("Bay_Fort_10", "Group/Bay Fort Lure Spiked Variant (2)")));
+
+        Categories.Attacks.Add(new PreloadObject("Plasmalax Dart", "plasmalax_dart",
+            ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/BlueWhale Heatseeker New.prefab"),
+            notSceneBundle: true));
+
+        Categories.Attacks.Add(new PreloadObject("Glowing Plasmalax Dart", "plasmalax_dart_glow",
+            ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/BlueWhale Heatseeker New White Variant.prefab"),
+            notSceneBundle: true));
+
+        Categories.Attacks.Add(new PreloadObject("Plasmalax Bullet", "plasmalax_bullet",
+            ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/Lifeblood Projectile BlueWhaleBody.prefab"),
+            notSceneBundle: true));
+
+        Categories.Attacks.Add(new PreloadObject("Plasmalax Vine Bullet", "plasmalax_vine_bullet",
+            ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/Lifeblood Projectile BlueWhaleVine.prefab"),
+            notSceneBundle: true));
+
+        Categories.Attacks.Add(new PreloadObject("Kelp Jelly Bomb", "kelp_jelly_bomb",
+            ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/Bay Kelp Jelly Bomb.prefab"),
+            notSceneBundle: true));
+
+        Categories.Attacks.Add(new PreloadObject("Plasmidia Bullet", "plasmidia_bullet",
+            ("localpoolprefabspatch_assets_areabay", "Assets/Prefabs/Hornet Enemies/BlueAngel Heatseeker.prefab"),
+            preloadAction: o => o.GetComponent<tk2dSpriteAnimator>().defaultClipId = 15,
+            notSceneBundle: true));
+
+        Categories.Platforming.Add(new PreloadObject("Barnacle Pod", "barnacle_bounce_pod",
+            ("Bay_Island_Pillars", "Barnacle Bounce Pod Appear (7)")));
 
         Categories.Platforming.Add(new PreloadObject("Bubble Lily", "bubble_plant",
             ("Bay_Cave_06", "bay_bubble_plant (1)")));
