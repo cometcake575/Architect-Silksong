@@ -115,7 +115,11 @@ public static class SceneUtils
                 // Goes to the point after the crash check has occured (about to throw an error)
                 cursor.GotoNext(
                     MoveType.After,
-                    instr => instr.MatchLdloc(2),
+                    instr => instr.OpCode == OpCodes.Callvirt,
+                    instr => instr.OpCode == OpCodes.Call,
+                    instr => instr.OpCode == OpCodes.Call,
+                    instr => instr.OpCode == OpCodes.Leave_S,
+                    instr => instr.OpCode == OpCodes.Ldloc_2,
                     instr => instr.OpCode == OpCodes.Ldflda,
                     instr => instr.OpCode == OpCodes.Call,
                     instr => instr.OpCode == OpCodes.Brfalse_S
@@ -126,9 +130,11 @@ public static class SceneUtils
                 // Goes to the line after trying to load the scene
                 cursor.GotoNext(
                     MoveType.After,
-                    instr => instr.MatchLdloc(2),
-                    instr => instr.OpCode == OpCodes.Ldc_I4_4,
-                    instr => instr.OpCode == OpCodes.Call
+                    instr => instr.OpCode == OpCodes.Stloc_0,
+                    instr => instr.OpCode == OpCodes.Leave,
+                    instr => instr.OpCode == OpCodes.Ldarg_0,
+                    instr => instr.OpCode == OpCodes.Ldc_I4_M1,
+                    instr => instr.OpCode == OpCodes.Stfld
                 );
                 // Marks this position
                 var label = cursor.MarkLabel();

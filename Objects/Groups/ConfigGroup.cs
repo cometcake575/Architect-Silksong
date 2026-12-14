@@ -1348,6 +1348,44 @@ public static class ConfigGroup
                     o.GetComponent<SurfaceWaterRegion>().flowSpeed = value.GetValue();
                 }).WithDefaultValue(0).WithPriority(-1))
     ]);
+    
+    private static readonly int WaveSpeed = Shader.PropertyToID("_WaveSpeed");
+    private static readonly int WaveHeight = Shader.PropertyToID("_WaveHeight");
+    private static readonly int WaveFrequency = Shader.PropertyToID("_WaveFrequency");
+
+    public static readonly List<ConfigType> Waves = GroupUtils.Merge(Visible, [
+        ConfigurationManager.RegisterConfigType(
+            new FloatConfigType("Speed", "waves_speed",
+                (o, value) =>
+                {
+                    var val = value.GetValue();
+                    foreach (var rend in o.GetComponentsInChildren<MeshRenderer>())
+                    {
+                        rend.material.SetFloat(Speed, rend.material.GetFloat(Speed) * val);
+                        rend.material.SetFloat(WaveSpeed, rend.material.GetFloat(WaveSpeed) * val);
+                    }
+                }).WithDefaultValue(1)),
+        ConfigurationManager.RegisterConfigType(
+            new FloatConfigType("Height", "waves_speed",
+                (o, value) =>
+                {
+                    var val = value.GetValue();
+                    foreach (var rend in o.GetComponentsInChildren<MeshRenderer>())
+                    {
+                        rend.material.SetFloat(WaveHeight, rend.material.GetFloat(WaveHeight) * val);
+                    }
+                }).WithDefaultValue(1)),
+        ConfigurationManager.RegisterConfigType(
+            new FloatConfigType("Frequency", "waves_frequency",
+                (o, value) =>
+                {
+                    var val = value.GetValue();
+                    foreach (var rend in o.GetComponentsInChildren<MeshRenderer>())
+                    {
+                        rend.material.SetFloat(WaveFrequency, rend.material.GetFloat(WaveFrequency) * val);
+                    }
+                }).WithDefaultValue(1))
+    ]);
 
     public static readonly List<ConfigType> DreamBlock = GroupUtils.Merge(Visible, [
         ConfigurationManager.RegisterConfigType(

@@ -233,7 +233,8 @@ public static class VanillaObjects
         Categories.Effects.Add(new PreloadObject("Ocean Waves Effect", "ocean_waves",
             ("Bay_Island_Test", "Ocean Parent/Ocean Set Parent/ocean waves"),
             description: "Horizontally infinite",
-            uiSprite: ResourceUtils.LoadSpriteResource("ocean_waves")));
+            uiSprite: ResourceUtils.LoadSpriteResource("ocean_waves"))
+            .WithConfigGroup(ConfigGroup.Waves));
         
         AddSolid("Gamorga Platform 1", "gamorga_plat_1", ("Bay_Island", "plat_float_05 (1)"));
         AddSolid("Gamorga Platform 2", "gamorga_plat_2", ("Bay_Island", "plat_float_08"));

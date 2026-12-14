@@ -9,7 +9,6 @@ using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -297,6 +296,7 @@ public class CustomGameMode : SpriteItem
         _go.RemoveComponent<StartGameEventTrigger>();
 
         var startTrigger = _go.AddComponent<CustomStartGameEventTrigger>();
+        _go.GetComponent<MenuButton>().OnSubmitPressed.AddListener(startTrigger.StartNewGame);
         if (IsSteelSoul) startTrigger.permaDeath = true;
         startTrigger.requiredBool = RequiredBool;
         startTrigger.setBool = SetBool;

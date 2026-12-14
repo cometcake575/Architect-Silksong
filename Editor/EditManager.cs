@@ -665,6 +665,7 @@ public static class EditManager
         var t = 0f;
         while (t < 0.5f)
         {
+            if (!HeroController.instance) yield break;
             HeroController.instance.transform.position = _posToLoad;
             t += Time.deltaTime;
             yield return null;
