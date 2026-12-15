@@ -4222,5 +4222,22 @@ public static class EnemyFixers
             summon.transform.position = obj.transform.position - new Vector3(295f, 57.78f), 0);
 
         fsm.FsmVariables.FindFsmGameObject("Summon Pirates").Value = summon;
+
+        fsm.FsmGlobalTransitions.First(t => t.EventName == "DIE").fsmEvent =
+            fsm.FsmEvents.First(t => t.Name == "ZERO HP");
+        
+        fsm.GetState("Final Death Air").DisableAction(2);
+        var fdl = fsm.GetState("Final Death Land");
+        fdl.DisableAction(5);
+        var anim = obj.GetComponent<tk2dSpriteAnimator>();
+        fdl.AddAction(() => anim.Play("Stun Land"), 0);
+        fdl.AddAction(new Wait
+        {
+            time = 0.9167f,
+            finishEvent = FsmEvent.Finished
+        });
+        var ff = fsm.GetState("Final Facing");
+        ff.transitions = [];
+        ff.AddAction(() => anim.enabled = false);
     }
 }
