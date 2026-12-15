@@ -283,9 +283,9 @@ public static class InteractableFixers
 
     public static void FixBindSource(GameObject obj)
     {
-        obj.transform.GetChild(1).gameObject.SetActive(false);
-        obj.transform.GetChild(9).gameObject.SetActive(false);
-        obj.transform.GetChild(10).gameObject.SetActive(false);
+        obj.transform.Find("Crest Rune").gameObject.SetActive(false);
+        obj.transform.Find("Bind Flash").gameObject.SetActive(false);
+        obj.transform.Find("Crest Figure").gameObject.SetActive(false);
 
         var bc2d = obj.GetComponent<BoxCollider2D>();
         bc2d.size = new Vector2(3, 3);
@@ -294,7 +294,7 @@ public static class InteractableFixers
         var fsm = obj.LocateMyFSM("Control");
         
         fsm.GetState("Check Unlocked").AddAction(() => fsm.SendEvent("FINISHED"), 0);
-        fsm.GetState("Crest Msg").DisableAction(2);
+        fsm.GetState("Crest Msg").DisableAction(0);
         fsm.fsm.globalTransitions = [];
         
         fsm.GetState("Bind Burst").AddAction(() => obj.BroadcastEvent("OnBind"), 0);

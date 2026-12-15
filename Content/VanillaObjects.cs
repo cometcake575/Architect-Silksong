@@ -248,6 +248,12 @@ public static class VanillaObjects
         AddSolid("Depths Platform 3", "depths_plat_3", 
             ("Bay_Cave_06", "float plats/barnacle_ship__0030_barnacle_roof (124)"),
             preloadAction: o => o.transform.SetPositionZ(0));
+        
+        AddEnemy("Captain Blueblood", "captain_blueblood",
+            ("Bay_Treasure_Island", "Boss Scene Control/Boss Scene/Bay Pirate Boss"),
+            preloadAction: o => o.GetComponent<tk2dSpriteAnimator>().defaultClipId = 3,
+            postSpawnAction: EnemyFixers.FixBlueblood)
+            .WithConfigGroup(ConfigGroup.Blueblood);
     }
 
     private static void AddSpikeObjects()

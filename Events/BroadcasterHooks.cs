@@ -32,14 +32,17 @@ public static class BroadcasterHooks
                 bool disallowDropFling) =>
             {
                 var dead = self.isDead;
+
+                if (!self.isDead)
+                {
+                    self.gameObject.BroadcastEvent("OnDeath");
+                    self.gameObject.BroadcastEvent("FirstDeath");
+                }
                 
                 orig(self, attackDirection, attackType, nailElement, damageSource, ignoreEvasion, corpseFlingMultiplier,
                     overrideSpecialDeath, disallowDropFling);
 
                 if (dead) return;
-                
-                self.gameObject.BroadcastEvent("OnDeath");
-                self.gameObject.BroadcastEvent("FirstDeath");
                 
                 var pbi = self.GetComponent<PersistentBoolItem>();
                 if (pbi) pbi.SetValueOverride(true);

@@ -83,6 +83,9 @@ public static class EnemyFixers
     // Raging Conchfly
     private static GameObject _roarDrillers;
     private static GameObject _chargeDrillers;
+    
+    // Blueblood
+    private static GameObject _summonPirates;
 
     private static readonly int EnemiesLayer = LayerMask.NameToLayer("Enemies");
     
@@ -217,6 +220,14 @@ public static class EnemyFixers
         PreloadManager.RegisterPreload(new BasicPreload("Coral_27", 
             "Battle Scene/Charge Drillers",
             o => _chargeDrillers = o));
+        
+        PreloadManager.RegisterPreload(new BasicPreload("Bay_Treasure_Island", 
+            "Boss Scene Control/Boss Scene/Summon Pirates",
+            o =>
+            {
+                _summonPirates = o;
+                _summonPirates.RemoveComponentsInChildren<ConstrainPosition>();
+            }));
 
         foreach (var spear in Spears)
         {
@@ -4181,5 +4192,35 @@ public static class EnemyFixers
             if (!hm) return;
             fsm.FsmVariables.FindFsmInt("Value").Value = hm.smallGeoDrops;
         });
+    }
+
+    public class Blueblood : MonoBehaviour
+    {
+        public PlayMakerFSM fsm;
+    }
+
+    public static void FixBlueblood(GameObject obj)
+    {
+        var bb = obj.AddComponent<Blueblood>();
+        obj.RemoveComponent<ConstrainPosition>();
+        BlockMusicOn(obj);
+
+        var fsm = obj.LocateMyFSM("Control");
+        bb.fsm = fsm;
+        
+        fsm.GetState("Init").AddAction(() => fsm.SendEvent("FINAL"), 12);
+        fsm.GetState("Final Idle").AddEvent("BATTLE START");
+        fsm.GetState("Final Roar").GetAction<StartRoarEmitter>(4).stunHero = false;
+
+        var cannon = fsm.FsmVariables.FindFsmGameObject("Cannon Drop").Value;
+        
+        fsm.GetState("Call Cannon").AddAction(() => cannon.layer = (int)PhysLayers.ENEMY_DETECTOR, 0);
+        fsm.GetState("Cannon Drop").AddAction(() => cannon.layer = (int)PhysLayers.TERRAIN_DETECTOR, 0);
+
+        var summon = Object.Instantiate(_summonPirates);
+        fsm.GetState("Summon Call").AddAction(() => 
+            summon.transform.position = obj.transform.position - new Vector3(295f, 57.78f), 0);
+
+        fsm.FsmVariables.FindFsmGameObject("Summon Pirates").Value = summon;
     }
 }

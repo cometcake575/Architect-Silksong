@@ -1366,7 +1366,7 @@ public static class ConfigGroup
                     }
                 }).WithDefaultValue(1)),
         ConfigurationManager.RegisterConfigType(
-            new FloatConfigType("Height", "waves_speed",
+            new FloatConfigType("Height", "waves_height",
                 (o, value) =>
                 {
                     var val = value.GetValue();
@@ -2639,6 +2639,18 @@ public static class ConfigGroup
                     Object.Destroy(ede.GetInstantiatedCorpse(AttackTypes.Generic).transform.GetChild(0).gameObject);
                 }
             }).WithDefaultValue(true))
+    ]);
+
+    public static readonly List<ConfigType> Blueblood = GroupUtils.Merge(Enemies, [
+        ConfigurationManager.RegisterConfigType(
+            new ChoiceConfigType("Boss Type", "blueblood_type", (o, value) =>
+            {
+                if (value.GetValue() == 1) return;
+                var bb = o.GetComponent<EnemyFixers.Blueblood>();
+                if (!bb) return;
+                var fsm = bb.fsm;
+                if (fsm) fsm.FsmVariables.FindFsmBool("At Bay Town").Value = true;
+            }).WithOptions("First", "Second").WithDefaultValue(0))
     ]);
 
     public static readonly List<ConfigType> CustomEnemy = GroupUtils.Merge(Enemies, 
