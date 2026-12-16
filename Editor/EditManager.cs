@@ -148,7 +148,7 @@ public static class EditManager
     public static Dictionary<string, ConfigValue> Config => HotbarConfig[HotbarIndex]; 
     
     public static bool LoadPos;
-    private static Vector3 _posToLoad;
+    public static Vector3 PosToLoad;
 
     public static Vector3 NoclipPos;
     
@@ -630,10 +630,9 @@ public static class EditManager
         if (LoadPos)
         {
             self.entryGateName = null;
-            HeroController.instance.transform.position = _posToLoad;
+            HeroController.instance.transform.position = PosToLoad;
             LoadPos = false;
-            NoclipPos = _posToLoad;
-            ArchitectPlugin.Instance.StartCoroutine(StayAtPosToLoad());
+            NoclipPos = PosToLoad;
             GameCameras.instance.cameraController.SetMode(CameraController.CameraMode.FOLLOWING);
 
             if (CoopManager.Instance.IsActive()) CoopManager.Instance.RefreshRoom();
@@ -660,18 +659,6 @@ public static class EditManager
         orig(self);
     }
 
-    private static IEnumerator StayAtPosToLoad()
-    {
-        var t = 0f;
-        while (t < 0.5f)
-        {
-            if (!HeroController.instance) yield break;
-            HeroController.instance.transform.position = _posToLoad;
-            t += Time.deltaTime;
-            yield return null;
-        }
-    }
-
     private static IEnumerator SendEnteredSceneEvent()
     {
         yield return new WaitForSeconds(0.1f);
@@ -692,7 +679,7 @@ public static class EditManager
         IgnoreControlRelinquished = false;
         
         LoadPos = true;
-        _posToLoad = HeroController.instance.transform.position;
+        PosToLoad = HeroController.instance.transform.position;
         
         GameManager.instance.ChangeToScene(GameManager.instance.sceneName, "", 0);
     }

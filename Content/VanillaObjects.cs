@@ -119,7 +119,8 @@ public static class VanillaObjects
         AddEnemy("Laomuu", "laomuu", ("Bay_Cave_06", "Bay Jelly Giant (4)"));
 
         Categories.Platforming.Add(new PreloadObject("Cart Cannon", "cannon_cart",
-            ("Bay_Fort_11", "Pirate_Cannon_Cart Variant")));
+            ("Bay_Fort_11", "Pirate_Cannon_Cart Variant"),
+            preloadAction: EnemyFixers.RemoveConstrainPosition));
         
         Categories.Platforming.Add(new PreloadObject("Mounted Cannon", "cannon_mounted",
             ("Bay_Fort_06", "Pirate_Cannon_Mounted")));

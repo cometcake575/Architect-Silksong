@@ -86,6 +86,13 @@ public static class EnemyFixers
     
     // Blueblood
     private static GameObject _summonPirates;
+    
+    // GMS
+    private static GameObject _silkHair;
+    private static GameObject _silkPatterns;
+    private static GameObject _rubbleFields;
+    private static GameObject _deathSequence;
+    private static GameObject _spikeFloors;
 
     private static readonly int EnemiesLayer = LayerMask.NameToLayer("Enemies");
     
@@ -228,6 +235,23 @@ public static class EnemyFixers
                 _summonPirates = o;
                 _summonPirates.RemoveComponentsInChildren<ConstrainPosition>();
             }));
+        
+        /*
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Silk_Hair",
+            o => _silkHair = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Strand Patterns",
+            o => _silkPatterns = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Rubble Fields",
+            o => _rubbleFields = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Death Sequence",
+            o => _deathSequence = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Spike Floors",
+            o => _spikeFloors = o));*/
 
         foreach (var spear in Spears)
         {
@@ -1933,6 +1957,35 @@ public static class EnemyFixers
         var up = fsm.GetState("Intro Up");
         up.DisableAction(7);
         ((Wait)up.actions[8]).time = 0;
+        
+        var silkHair = Object.Instantiate(_silkHair);
+        silkHair.name = obj.name + " Silk Hair";
+        silkHair.LocateMyFSM("Animation Control").FsmVariables.FindFsmGameObject("Silk Boss").Value = obj;
+
+        var silkPatterns = Object.Instantiate(_silkPatterns);
+        silkPatterns.name = obj.name + " Silk Patterns";
+        
+        var rubbleFields = Object.Instantiate(_rubbleFields);
+        rubbleFields.name = obj.name + " Rubble Fields";
+        
+        var deathSequence = Object.Instantiate(_deathSequence);
+        deathSequence.name = obj.name + " Death Sequence";
+        
+        var spikeFloors = Object.Instantiate(_spikeFloors);
+        spikeFloors.name = obj.name + " Spike Floors";
+        
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Strand Patterns",
+            o => _silkPatterns = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Rubble Fields",
+            o => _rubbleFields = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Death Sequence",
+            o => _deathSequence = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
+            "Boss Scene/Spike Floors",
+            o => _spikeFloors = o));
 
         FixGround();
 
@@ -4218,6 +4271,7 @@ public static class EnemyFixers
         fsm.GetState("Cannon Drop").AddAction(() => cannon.layer = (int)PhysLayers.TERRAIN_DETECTOR, 0);
 
         var summon = Object.Instantiate(_summonPirates);
+        summon.name = obj.name + " Summon Pirates";
         fsm.GetState("Summon Call").AddAction(() => 
             summon.transform.position = obj.transform.position - new Vector3(295f, 57.78f), 0);
 
@@ -4225,6 +4279,8 @@ public static class EnemyFixers
 
         fsm.FsmGlobalTransitions.First(t => t.EventName == "DIE").fsmEvent =
             fsm.FsmEvents.First(t => t.Name == "ZERO HP");
+        
+        fsm.GetState("Death Type").AddAction(() => fsm.SendEvent("FINAL"), 13);
         
         fsm.GetState("Final Death Air").DisableAction(2);
         var fdl = fsm.GetState("Final Death Land");

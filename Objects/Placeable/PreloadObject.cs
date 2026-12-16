@@ -15,7 +15,7 @@ public class PreloadObject : PlaceableObject, IPreload
 
     public bool IsNotSceneBundle { get; }
 
-    public bool ShouldAlwaysLoad => ShouldLoad || Settings.LoadAllAssets.Value;
+    public bool ShouldAlwaysLoad => ShouldLoad || Settings.LoadAllAssets.Value || Application.isMobilePlatform;
 
     private readonly Action<GameObject> _preloadAction;
 

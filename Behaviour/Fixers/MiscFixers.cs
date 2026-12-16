@@ -68,6 +68,7 @@ public static class MiscFixers
         typeof(GameManager).Hook("FindEntryPoint",
             (Func<GameManager, string, Scene, Vector2?> orig, GameManager self, string name, Scene scene) =>
             {
+                if (EditManager.LoadPos) return EditManager.PosToLoad;
                 var point = orig(self, name, scene);
                 if (!point.HasValue)
                 {

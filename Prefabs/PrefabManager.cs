@@ -59,7 +59,8 @@ public static class PrefabManager
         if (!InPrefabScene)
         {
             ScriptEditorUI.ToggleParent.SetActive(true);
-            EditManager.NoclipPos = _oldPos;
+            EditManager.LoadPos = true;
+            EditManager.PosToLoad = _oldPos;
             GameManager.instance.ChangeToScene(_oldScene, "", 0);
             GameCameras.instance.cameraController.SetMode(CameraController.CameraMode.FOLLOWING);
         }
