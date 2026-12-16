@@ -114,6 +114,15 @@ public static class VanillaObjects
             ("Bay_Fort_08", "Battle Scene/Wave 3/Bay Pirate Hulk"),
             preloadAction: o => o.GetComponent<tk2dSpriteAnimator>().defaultClipId = 6);
 
+        AddEnemy("Dreadclaw", "dreadclaw",
+            ("Bay_Cave_11", "Battle Scene/Wave Final/Bay Pirate Hulk Kelp Variant"),
+            preloadAction: o =>
+            {
+                o.transform.Find("Pickup Dummy").gameObject.SetActive(false);
+                o.transform.Find("Inspect Region").gameObject.SetActive(false);
+            },
+            postSpawnAction: EnemyFixers.FixDreadclaw);
+
         AddEnemy("Greensquib", "greensquib", ("Bay_Cave_06", "Bay Prawn Kelp (1)"));
         AddEnemy("Laola", "laola", ("Bay_Cave_06", "Bay Jelly Tiny (8)"));
         AddEnemy("Laomuu", "laomuu", ("Bay_Cave_06", "Bay Jelly Giant (4)"));

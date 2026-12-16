@@ -93,6 +93,10 @@ public static class EnemyFixers
     private static GameObject _rubbleFields;
     private static GameObject _deathSequence;
     private static GameObject _spikeFloors;
+    
+    // Dreadclaw
+    private static GameObject _jellyDownstab;
+    private static GameObject _eggSummoner;
 
     private static readonly int EnemiesLayer = LayerMask.NameToLayer("Enemies");
     
@@ -252,6 +256,13 @@ public static class EnemyFixers
         PreloadManager.RegisterPreload(new BasicPreload("Cradle_03", 
             "Boss Scene/Spike Floors",
             o => _spikeFloors = o));*/
+        
+        PreloadManager.RegisterPreload(new BasicPreload("Bay_Cave_11", 
+            "Battle Scene/Bay Kelp Jelly Downstab",
+            o => _jellyDownstab = o));
+        PreloadManager.RegisterPreload(new BasicPreload("Bay_Cave_11", 
+            "Battle Scene/Bay Pirate Hulk Kelp Egg Summoner",
+            o => _eggSummoner = o));
 
         foreach (var spear in Spears)
         {
@@ -4295,5 +4306,60 @@ public static class EnemyFixers
         var ff = fsm.GetState("Final Facing");
         ff.transitions = [];
         ff.AddAction(() => anim.enabled = false);
+    }
+
+    public static void FixDreadclaw(GameObject obj)
+    {
+        BlockMusicOn(obj);
+        
+        var fsm = obj.LocateMyFSM("Control");
+        fsm.fsmTemplate = null;
+        
+        var jellyDownstab = Object.Instantiate(_jellyDownstab);
+        jellyDownstab.name = obj.name + " Jelly Downstab";
+        fsm.FsmVariables.FindFsmGameObject("Bay Kelp Jelly Downstab").Value = jellyDownstab;
+        fsm.GetState("Stomp Land")
+            .AddAction(() => jellyDownstab.transform.SetPositionY(obj.transform.GetPositionY() - 2.5f));
+        
+        var eggSummoner = Object.Instantiate(_eggSummoner);
+        eggSummoner.name = obj.name + " Egg Summoner";
+        eggSummoner.RemoveComponent<EventRegister>();
+        eggSummoner.SetActive(true);
+        
+        var summonerFsm = eggSummoner.LocateMyFSM("Control");
+        var spawnXMin = summonerFsm.FsmVariables.FindFsmFloat("Spawn X Min");
+        var spawnXMax = summonerFsm.FsmVariables.FindFsmFloat("Spawn X Max");
+        var spawnY = summonerFsm.FsmVariables.FindFsmFloat("Spawn Y");
+        
+        var summonRoar = fsm.GetState("Summon Roar");
+        summonRoar.DisableAction(2);
+        summonRoar.AddAction(() => summonerFsm.SendEvent("JELLY EGG SUMMON"), 2);
+        
+        var rest = fsm.GetState("Kelp Rest");
+        rest.DisableActions(0, 1);
+        rest.AddEvent("BATTLE START", -1);
+
+        fsm.GetState("Wake Roar").GetAction<StartRoarEmitter>(0).stunHero = false;
+
+        var txMin = fsm.FsmVariables.FindFsmFloat("Tele X Min");
+        var txMax = fsm.FsmVariables.FindFsmFloat("Tele X Max");
+        
+        fsm.GetState("Summon Antic").AddAction(AdjustPos, 0);
+        fsm.GetState("Tele In Antic").AddAction(AdjustPos, 0);
+
+        return;
+        
+        void AdjustPos()
+        {
+            var left = Physics2D.Raycast(HeroController.instance.transform.position,
+                Vector2.left, 20, TerrainMask);
+            spawnXMin.Value = txMin.Value = left ? left.point.x + 3 : obj.transform.GetPositionX() - 20;
+            
+            var right = Physics2D.Raycast(HeroController.instance.transform.position, 
+                Vector2.right, 20, TerrainMask);
+            spawnXMax.Value = txMax.Value = right ? right.point.x - 3 : obj.transform.GetPositionX() + 20;
+            
+            spawnY.Value = obj.transform.GetPositionY() - 3.246f;
+        }
     }
 }

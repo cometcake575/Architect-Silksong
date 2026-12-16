@@ -89,14 +89,13 @@ public class QuestboardBlock : CollectionBlock<QuestboardBlock.QuestBlock>
             if (!child.GetVariable<bool>("Available", true) || !child.Quest) continue;
             _qbi.questList.Add(child.Quest);
         }
-        
+
+        _qbi.questBoard.availableQuests = null;
         _qbi.OpenBoard();
     }
     
     public class QuestBlock : ChildBlock
     {
-        
-
         public string QuestName = string.Empty;
 
         public BasicQuestBase Quest;
