@@ -59,6 +59,7 @@ public class TravelBlock : CollectionBlock<TravelBlock.TravelLoc>
 
                 foreach (var btn in o.GetComponentsInChildren<FastTravelMapButton>())
                 {
+                    btn.item.AutoSelect = null;
                     btn.playerDataBool = "";
                     var tb = btn.gameObject.AddComponent<TravelBtn>();
                     tb.loc = btn.targetLocation;
@@ -70,7 +71,7 @@ public class TravelBlock : CollectionBlock<TravelBlock.TravelLoc>
             }, notSceneBundle:true));
         
         typeof(FastTravelMapButtonBase<FastTravelLocations>)
-            .Hook(nameof(FastTravelMapButtonBase<FastTravelLocations>.IsUnlocked),
+            .Hook(nameof(FastTravelMapButtonBase<>.IsUnlocked),
                 (Func<FastTravelMapButtonBase<FastTravelLocations>, bool> orig,
                     FastTravelMapButtonBase<FastTravelLocations> self) =>
                 {
@@ -80,7 +81,7 @@ public class TravelBlock : CollectionBlock<TravelBlock.TravelLoc>
                 });
         
         typeof(FastTravelMapButtonBase<FastTravelLocations>)
-            .Hook(nameof(FastTravelMapButtonBase<FastTravelLocations>.Submit),
+            .Hook(nameof(FastTravelMapButtonBase<>.Submit),
                 (Action<FastTravelMapButtonBase<FastTravelLocations>> orig,
                     FastTravelMapButtonBase<FastTravelLocations> self) =>
                 {

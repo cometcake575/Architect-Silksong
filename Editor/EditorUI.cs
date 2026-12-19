@@ -430,8 +430,6 @@ public static class EditorUI
             foreach (var obj in DisableWhenPlaying) obj.SetActive(paused);
             foreach (var obj in EnableWhenPlaying) obj.SetActive(!paused);
             
-            if (paused && UIManager.instance.uiState == UIState.PAUSED) UIManager.instance.uiState = UIState.OPTIONS;
-
             if (paused)
             {
                 SetupLegacy(Settings.LegacyEventSystem.Value);
@@ -471,7 +469,6 @@ public static class EditorUI
         if (legacy)
         {
             CurrentType = EditorType.Map;
-            UIManager.instance.uiState = UIState.PAUSED;
             Deletable.DeleteButton.SetActive(false);
         }
         else

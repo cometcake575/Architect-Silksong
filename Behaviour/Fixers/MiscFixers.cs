@@ -1686,6 +1686,7 @@ public static class MiscFixers
         private SurfaceWaterRegion _swr;
         private MaggotRegion _mr;
         private BoxCollider2D _col;
+        private SurfaceWaterFloat _swl;
         private Vector3 _lastPos;
 
         public bool maggot;
@@ -1699,6 +1700,7 @@ public static class MiscFixers
             _swr = GetComponent<SurfaceWaterRegion>();
             _mr = GetComponent<MaggotRegion>();
             _col = GetComponent<BoxCollider2D>();
+            _swl = GetComponentInChildren<SurfaceWaterFloat>();
             _lastPos = transform.position;
 
             transform.GetChild(0).position = transform.position + new Vector3(0, 0.45f);
@@ -1710,6 +1712,7 @@ public static class MiscFixers
             if (!_col) return;
             var sizeY = transform.GetScaleY() * _col.size.y;
             var offset = sizeY / 2 + 0.6f * Mathf.Min(transform.GetScaleY() * _col.size.y, 1);
+            if (_swl) _swl.waterLevel = offset - 0.5f;
             heroSurfaceY = transform.GetPositionY() + offset;
             _mr.heroMaggotsYPos = HeroController.instance.transform.GetPositionY() - transform.GetPositionY() - 1;
             var sm = _mr.spawnedHeroMaggots;
