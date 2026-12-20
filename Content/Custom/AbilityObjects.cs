@@ -70,6 +70,8 @@ public static class AbilityObjects
         Categories.Abilities.Add(MakeCrestBinding("Beast", "beast_crest", "Warrior"));
         Categories.Abilities.Add(MakeCrestBinding("Witch", "witch_crest", "Witch"));
         Categories.Abilities.Add(MakeCrestBinding("Architect", "architect_crest", "Toolmaster"));
+        Categories.Abilities.Add(MakeCrestBinding("Seafarer", "seafarer_crest", "Seafarer"));
+        Categories.Abilities.Add(MakeCrestBinding("Seafarer v2", "seafarer_2_crest", "Seafarer_v2"));
         Categories.Abilities.Add(MakeCrestBinding("Shaman", "shaman_crest", "Spell"));
         Categories.Abilities.Add(MakeCrestBinding("Cursed", "cursed_crest", "Cursed"));
         Categories.Abilities.Add(MakeCrestBinding("Cloakless", "cloakless_crest", "Cloakless"));

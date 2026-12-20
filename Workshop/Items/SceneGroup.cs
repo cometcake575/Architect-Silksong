@@ -399,8 +399,7 @@ public class SceneGroup : SpriteItem
         {
             BackgroundImage = ArchitectPlugin.BlankSprite,
             NameOverride = (LocalStr)GroupName,
-            Act3BackgroundImage = DisableAct3Bg ? ArchitectPlugin.BlankSprite : 
-                _ssb.areaBackgrounds[(int)GlobalEnums.MapZone.MOSSTOWN].Act3BackgroundImage
+            Act3BackgroundImage = DisableAct3Bg ? ArchitectPlugin.BlankSprite : null
         };
         
         SceneUtils.SceneGroups.Add(Id, this);
@@ -426,6 +425,7 @@ public class SceneGroup : SpriteItem
     protected override void OnReadySprite()
     {
         Background.BackgroundImage = Sprite;
+        if (DisableAct3Bg) Background.Act3BackgroundImage = Sprite;
     }
 
     public override void Unregister()
